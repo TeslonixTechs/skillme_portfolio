@@ -14,7 +14,10 @@
     <header class="site-header">
       <nav class="nav container" aria-label="Main navigation">
         <a class="brand" href="#home" aria-label="Samuel Oni home"><span class="brand-mark">S</span> teslonix<span class="brand-dot">.</span></a>
-        <div class="nav-links">
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-links">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="primary-links">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
           <a href="#services">Services</a>
@@ -80,50 +83,15 @@
             <p class="eyebrow">SELECTED WORK</p>
             <h2 id="projects-title">A few things I've <span>built.</span></h2>
           </div>
-          <span class="section-count">01 — 08</span>
+          <span class="section-count" id="project-count">08 PROJECTS</span>
         </div>
-        <div class="project-grid">
-          <article class="project-card project-peach">
-            <div class="project-top"><span>01 / HEALTHCARE</span><span class="project-symbol" aria-hidden="true">✳</span></div>
-            <div class="project-visual"><img class="project-screenshot" src="images/healthcare-website.png" alt="Screenshot of the Health+ healthcare website" loading="lazy"></div>
-            <div class="project-info"><div><h3>Health+</h3><p>A friendly digital experience for healthcare.</p></div><a href="https://health-care-demo-website.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit Health+ project">↗</a></div>
-          </article>
-          <article class="project-card project-lilac">
-            <div class="project-top"><span>02 / EDUCATION</span><span class="project-symbol" aria-hidden="true">↗</span></div>
-            <div class="project-visual"><img class="project-screenshot" src="images/banjbel-driving-school.png" alt="Screenshot of the Banjbel Driving School website" loading="lazy"></div>
-            <div class="project-info"><div><h3>Banjbel Driving School</h3><p>A digital home for a driving school and its services.</p></div><a href="https://banjbel-driving-launch.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit Banjbel Driving School project">↗</a></div>
-          </article>
-          <article class="project-card project-sand">
-            <div class="project-top"><span>03 / HOME & LIVING</span><span class="project-symbol" aria-hidden="true">✳</span></div>
-            <div class="project-visual"><img class="project-screenshot" src="images/landmark-kitchens.png" alt="Screenshot of the Landmark Kitchens website" loading="lazy"></div>
-            <div class="project-info"><div><h3>Landmark Kitchens</h3><p>A polished showcase for bespoke kitchen design.</p></div><a href="https://landmark-kitchens.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit Landmark Kitchens project">↗</a></div>
-          </article>
-          <article class="project-card project-pink">
-            <div class="project-top"><span>04 / E-COMMERCE</span><span class="project-symbol" aria-hidden="true">↗</span></div>
-            <div class="project-visual"><img class="project-screenshot" src="images/powerful-glow-shop.png" alt="Screenshot of the Powderful Glow Shop storefront" loading="lazy"></div>
-            <div class="project-info"><div><h3>Powderful Glow Shop</h3><p>An inviting storefront for beauty and self-care.</p></div><a href="https://powderful-glow-shop.lovable.app/" target="_blank" rel="noreferrer" aria-label="Visit Powderful Glow Shop project">↗</a></div>
-          </article>
-          <article class="project-card project-blue">
-            <div class="project-top"><span>05 / HOME SERVICES</span><span class="project-symbol" aria-hidden="true">✳</span></div>
-            <div class="project-visual"><img class="project-screenshot" src="images/summit-ridge-roofing.png" alt="Screenshot of the Summit Ridge Roofing website" loading="lazy"></div>
-            <div class="project-info"><div><h3>Summit Ridge</h3><p>A confident online presence for a roofing business.</p></div><a href="https://summit-peak-perfection.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit Summit Ridge project">↗</a></div>
-          </article>
-          <article class="project-card project-green">
-            <div class="project-top"><span>06 / LOCAL BUSINESS</span><span class="project-symbol" aria-hidden="true">↗</span></div>
-            <div class="project-visual"><img class="project-screenshot" src="images/next-level-local.png" alt="Screenshot of the Local Next Level website" loading="lazy"></div>
-            <div class="project-info"><div><h3>Local Next Level</h3><p>A web project focused on helping local businesses.</p></div><a href="https://next-level-local.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit Local Next Level project">↗</a></div>
-          </article>
-          <article class="project-card project-charcoal">
-            <div class="project-top"><span>07 / ELECTRICAL & SOLAR</span><span class="project-symbol" aria-hidden="true">✳</span></div>
-            <div class="project-visual"><img class="project-screenshot" src="images/rat-electrical-solar-camera.png" alt="Screenshot of the RAT Electrical, Solar and CCTV website" loading="lazy"></div>
-            <div class="project-info"><div><h3>RAT Electrical, Solar & CCTV</h3><p>One place for electrical, solar and security services.</p></div><a href="https://rat-electrical-solar-camera.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit RAT Electrical, Solar and CCTV project">↗</a></div>
-          </article>
-          <article class="project-card project-yellow">
-            <div class="project-top"><span>08 / EVENTS</span><span class="project-symbol" aria-hidden="true">↗</span></div>
-            <div class="project-visual"><img class="project-screenshot" src="images/wohlstand-events.png" alt="Screenshot of the Wohlstand Events website" loading="lazy"></div>
-            <div class="project-info"><div><h3>Wohlstand Events</h3><p>A bright, welcoming site for event planning.</p></div><a href="https://wohlstand-events.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit Wohlstand Events project">↗</a></div>
-          </article>
+        <div class="project-filters" role="group" aria-label="Filter projects">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="services" aria-pressed="false">Services</button>
+          <button class="filter-button" type="button" data-filter="retail" aria-pressed="false">Retail</button>
+          <button class="filter-button" type="button" data-filter="events" aria-pressed="false">Events</button>
         </div>
+        <div class="project-grid" id="project-grid" aria-live="polite"></div>
         <p class="projects-note">A selection of business websites, e-commerce experiences, and digital products.</p>
       </section>
 
@@ -163,5 +131,6 @@
         <span class="copyright">© 2026 Samuel Oni</span>
       </div>
     </footer>
+    <script src="script.js" defer></script>
   </body>
 </html>

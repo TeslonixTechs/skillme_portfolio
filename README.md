@@ -4,4 +4,4 @@ A responsive, single-page portfolio for Samuel Oni, a full-stack web and mobile 
 
 ## Run locally
 
-Open `index.html` in a browser. The page uses plain HTML and CSS with no build step or dependencies. Project screenshots and the profile photo are stored in `images/`.
+Open `index.html` in a browser. The page uses plain HTML, CSS, and JavaScript with no build step or dependencies. Project details are stored in `script.js`; project screenshots and the profile photo are stored in `images/`.
