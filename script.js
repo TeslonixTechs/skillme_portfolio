@@ -95,6 +95,39 @@ const filterButtons = document.querySelectorAll(".filter-button");
 const nav = document.querySelector(".nav");
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector("#primary-links");
+const themeToggle = document.querySelector("#theme-toggle");
+const repoGrid = document.querySelector("#repo-grid");
+const repoStatus = document.querySelector("#repo-status");
+const languageFilter = document.querySelector("#language-filter");
+const githubReposUrl = "https://api.github.com/users/TeslonixTechs/repos?per_page=100&sort=updated";
+let repositories = [];
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.classList.toggle("dark", isDark);
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+  themeToggle.querySelector(".theme-icon").textContent = isDark ? "☀" : "☾";
+  themeToggle.querySelector(".theme-label").textContent = isDark ? "Light mode" : "Dark mode";
+}
+
+try {
+  applyTheme(localStorage.getItem("portfolio-theme") || "light");
+} catch (error) {
+  applyTheme("light");
+  console.warn("Could not read the saved theme preference.", error);
+}
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
+  applyTheme(nextTheme);
+
+  try {
+    localStorage.setItem("portfolio-theme", nextTheme);
+  } catch (error) {
+    console.warn("Could not save the theme preference.", error);
+  }
+});
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => {
@@ -142,6 +175,92 @@ function renderProjects(filter = "all") {
   `).join("");
 }
 
+function renderRepos(language = "all") {
+  const visibleRepos = language === "all"
+    ? repositories
+    : repositories.filter((repo) => repo.language === language);
+
+  if (visibleRepos.length === 0) {
+    repoGrid.innerHTML = "<p class=\"empty-repos\">No repositories found for this language.</p>";
+    return;
+  }
+
+  repoGrid.innerHTML = visibleRepos.map((repo) => {
+    const updatedDate = new Date(repo.updated_at);
+    const updated = Number.isNaN(updatedDate.getTime())
+      ? ""
+      : updatedDate.toLocaleDateString(undefined, { year: "numeric", month: "short" });
+    const language = repo.language || "Language not specified";
+
+    return `
+      <article class="repo-card">
+        <div class="repo-card-heading">
+          <h3>${escapeHTML(repo.name)}</h3>
+          <span class="repo-language">${escapeHTML(language)}</span>
+        </div>
+        <p>${escapeHTML(repo.description || "No description yet.")}</p>
+        <div class="repo-card-footer">
+          <span class="repo-stars" aria-label="${repo.stargazers_count} stars">★ ${Number(repo.stargazers_count).toLocaleString()}</span>
+          ${updated ? `<span>Updated ${escapeHTML(updated)}</span>` : ""}
+          <a href="${escapeHTML(repo.html_url)}" target="_blank" rel="noreferrer" aria-label="View ${escapeHTML(repo.name)} on GitHub">View repo <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function populateLanguageFilter() {
+  const languages = [...new Set(repositories.map((repo) => repo.language).filter(Boolean))]
+    .sort((first, second) => first.localeCompare(second));
+
+  languageFilter.replaceChildren(new Option("All languages", "all"));
+  languages.forEach((language) => {
+    languageFilter.add(new Option(language, language));
+  });
+  languageFilter.disabled = false;
+}
+
+async function loadRepos() {
+  repoStatus.textContent = "Loading repositories from GitHub…";
+  repoGrid.replaceChildren();
+  languageFilter.disabled = true;
+
+  try {
+    const response = await fetch(githubReposUrl, {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+
+    if (!response.ok) {
+      throw new Error(`GitHub API request failed with status ${response.status}.`);
+    }
+
+    const data = await response.json();
+    if (!Array.isArray(data)) {
+      throw new Error("GitHub API returned an unexpected response.");
+    }
+
+    repositories = data
+      .filter((repo) => !repo.fork && !repo.archived)
+      .sort((first, second) => {
+        const starDifference = second.stargazers_count - first.stargazers_count;
+        return starDifference || new Date(second.updated_at) - new Date(first.updated_at);
+      });
+
+    if (repositories.length === 0) {
+      repoStatus.textContent = "No public repositories found.";
+      return;
+    }
+
+    repoStatus.textContent = `Showing ${repositories.length} public repositories, sorted by stars.`;
+    populateLanguageFilter();
+    renderRepos(languageFilter.value);
+  } catch (error) {
+    console.error("Could not load GitHub repositories.", error);
+    repoStatus.innerHTML = `Couldn’t load repositories right now. Please try again. <button class="repo-retry" id="repo-retry" type="button">Retry</button>`;
+    document.querySelector("#repo-retry").addEventListener("click", loadRepos);
+  }
+}
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const filter = button.dataset.filter;
@@ -161,7 +280,7 @@ menuToggle.addEventListener("click", () => {
 });
 
 navLinks.addEventListener("click", (event) => {
-  if (!event.target.closest("a")) {
+  if (!event.target.closest("a") || event.target.closest("#theme-toggle")) {
     return;
   }
 
@@ -170,4 +289,9 @@ navLinks.addEventListener("click", (event) => {
   menuToggle.setAttribute("aria-label", "Open navigation menu");
 });
 
+languageFilter.addEventListener("change", () => {
+  renderRepos(languageFilter.value);
+});
+
 renderProjects();
+loadRepos();

@@ -20,8 +20,13 @@
         <div class="nav-links" id="primary-links">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
+          <a href="#repos">GitHub</a>
           <a href="#services">Services</a>
           <a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+            <span class="theme-label">Dark mode</span>
+          </button>
         </div>
       </nav>
     </header>
@@ -93,6 +98,28 @@
         </div>
         <div class="project-grid" id="project-grid" aria-live="polite"></div>
         <p class="projects-note">A selection of business websites, e-commerce experiences, and digital products.</p>
+      </section>
+
+      <section class="repos section-pad" id="repos" aria-labelledby="repos-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">OPEN SOURCE</p>
+              <h2 id="repos-title">My GitHub <span>repos.</span></h2>
+            </div>
+            <a class="text-link repo-profile-link" href="https://github.com/TeslonixTechs" target="_blank" rel="noreferrer">View GitHub profile <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="repo-toolbar">
+            <p class="repo-status" id="repo-status" role="status" aria-live="polite">Loading repositories from GitHub…</p>
+            <label class="language-filter" for="language-filter">
+              <span>Language</span>
+              <select id="language-filter" disabled>
+                <option value="all">All languages</option>
+              </select>
+            </label>
+          </div>
+          <div class="repo-grid" id="repo-grid"></div>
+        </div>
       </section>
 
       <section class="services section-pad" id="services" aria-labelledby="services-title">
