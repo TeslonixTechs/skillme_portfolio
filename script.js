@@ -225,9 +225,13 @@ async function loadRepos() {
   repoGrid.replaceChildren();
   languageFilter.disabled = true;
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
   try {
     const response = await fetch(githubReposUrl, {
       headers: { Accept: "application/vnd.github+json" },
+      signal: controller.signal,
     });
 
     if (!response.ok) {
@@ -258,6 +262,8 @@ async function loadRepos() {
     console.error("Could not load GitHub repositories.", error);
     repoStatus.innerHTML = `Couldn’t load repositories right now. Please try again. <button class="repo-retry" id="repo-retry" type="button">Retry</button>`;
     document.querySelector("#repo-retry").addEventListener("click", loadRepos);
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
